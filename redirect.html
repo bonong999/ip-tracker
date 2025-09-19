@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirect dengan Pelacakan</title>
+</head>
+<body>
+  <h2>Mohon tunggu sebentar...</h2>
+  <p>Data pelacakan sedang dikumpulkan.</p>
+
+  <script>
+    function kirimData(data) {
+      const url = 'https://docs.google.com/forms/d/e/1FAIpQLSe983i7-NT7pCq8RQt7dzzsrI_1LUrcttP7llM8765dNcIfOw/formResponse';
+      const formData = new FormData();
+
+      formData.append('entry.1234567890', data.ip);
+      formData.append('entry.2345678901', data.country);
+      formData.append('entry.3456789012', data.region);
+      formData.append('entry.4567890123', data.city);
+      formData.append('entry.5678901234', data.latitude);
+      formData.append('entry.6789012345', data.longitude);
+      formData.append('entry.7890123456', data.isp);
+      formData.append('entry.8901234567', data.timestamp);
+      formData.append('entry.9012345678', data.targetUrl);
+
+      fetch(url, {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(() => console.log('Data berhasil dikirim'))
+      .catch(err => console.error('Terjadi kesalahan:', err));
+    }
+
+    fetch('https://ipapi.co/json/')
+      .then(res => res.json())
+      .then(data => {
+        const pelacakanData = {
+          ip: data.ip,
+          country: data.country_name,
+          region: data.region,
+          city: data.city,
+          latitude: data.latitude,
+          longitude: data.longitude,
+          isp: data.org,
+          timestamp: new Date().toISOString(),
+          targetUrl: 'https://www.youtube.com/watch?v=u7UzFb-92kU'
+        };
+
+        kirimData(pelacakanData);
+
+        setTimeout(() => {
+          window.location.href = pelacakanData.targetUrl;
+        }, 2000);
+      })
+      .catch(() => {
+        window.location.href = 'https://www.youtube.com/watch?v=u7UzFb-92kU';
+      });
+  </script>
+</body>
+</html>
